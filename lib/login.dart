@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
+import 'main.dart';
+
 class Login extends StatefulWidget {
   const Login({super.key});
 
@@ -44,10 +46,9 @@ class _LoginState extends State<Login> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 4,
+        backgroundColor: Colors.black87,
+
         leading: IconButton(onPressed: (){
 
         }, icon: Icon(Icons.login)),
@@ -55,6 +56,24 @@ class _LoginState extends State<Login> {
           "Log-in",
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Container(
+              height: 35,
+              width: 35,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                 color: Colors.white,
+                 border: Border.all(),
+                image: DecorationImage(
+                  image: AssetImage("assets/logo.png"),
+                  fit: BoxFit.fill,
+                ),
+              ),
+            ),
+          ),
+        ],
         centerTitle: true,
       ),
       body: Form(
@@ -64,7 +83,7 @@ class _LoginState extends State<Login> {
             Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.blueAccent, Colors.pinkAccent],
+                  colors: [Colors.black, Colors.blueGrey],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -78,11 +97,11 @@ class _LoginState extends State<Login> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(25),
                   child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                    filter: ImageFilter.blur(sigmaX: 0, sigmaY: 0),
                     child: Column(
 
                       children: [
-                        SizedBox(height: 70,),
+                        SizedBox(height: 50,),
                         Container(
                           height: 150,
                           width: 350,
@@ -223,23 +242,29 @@ class _LoginState extends State<Login> {
 
                                     ScaffoldMessenger.of(context).hideCurrentSnackBar();
 
-                                    if (response.statusCode == 200 || response.statusCode ==201) {
+                                    if (response.statusCode == 200 || response.statusCode == 201) {
+                                      var bodyData = jsonDecode(response.body);
+                                      username = bodyData["data"]["name"];
+                                      String userId = bodyData["data"]["id"].toString();
+
+                                      // Save in SharedPreferences
+                                      pref.setString("userId", userId);
+                                      pref.setString("username", username);
+
                                       ScaffoldMessenger.of(context).showSnackBar(
-                                        SnackBar(content: Text("Login Success..."),
-                                        duration: Duration(milliseconds: 300),
-                                        ),
+                                        SnackBar(content: Text("Login Success..."), duration: Duration(milliseconds: 300)),
                                       );
-                                      Navigator.push(
+
+                                      Navigator.pushReplacement(
                                         context,
-                                        MaterialPageRoute(
-                                          builder: (context) => buttomnav(username: username,),
-                                        ),
+                                        MaterialPageRoute(builder: (context) => buttomnav(username: username)),
                                       );
                                     } else {
                                       ScaffoldMessenger.of(context).showSnackBar(
                                         SnackBar(content: Text("User not valid!!")),
                                       );
                                     }
+
                                   }
                                 },
                                 child: Text(

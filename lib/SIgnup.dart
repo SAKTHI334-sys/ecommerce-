@@ -47,14 +47,12 @@ class _SigninState extends State<Signin> {
     }
   }
 
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 4,
+        backgroundColor: Colors.blueGrey[400],
+
         leading: IconButton(
           onPressed: () {
             Get.back();
@@ -65,6 +63,24 @@ class _SigninState extends State<Signin> {
           "Sign-Up",
           style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
         ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Container(
+              height: 35,
+              width: 35,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                border: Border.all(),
+                color: Colors.white,
+                image: DecorationImage(
+                  image: AssetImage("assets/logo.png"),
+                  fit: BoxFit.fill,
+                ),
+              ),
+            ),
+          ),
+        ],
         centerTitle: true,
       ),
       body: Form(
@@ -74,7 +90,7 @@ class _SigninState extends State<Signin> {
             Container(
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  colors: [Colors.pinkAccent, Colors.blueAccent],
+                  colors: [Colors.blueGrey,Colors.black],
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
@@ -86,10 +102,10 @@ class _SigninState extends State<Signin> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(25),
                   child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                    filter: ImageFilter.blur(sigmaX: 0, sigmaY: 0),
                     child: Column(
                       children: [
-                        SizedBox(height: 70),
+                        SizedBox(height: 50),
                         Container(
                           height: 150,
                           width: 350,
@@ -251,52 +267,28 @@ class _SigninState extends State<Signin> {
                               ),
 
                               SizedBox(height: 20),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceEvenly,
-                                children: [
-                                  Text(
-                                    "Gender",
-                                    style: TextStyle(color: Colors.white70),
+                              DropdownButtonFormField<String>(
+                                value: selectedGender,
+                                onChanged: (value) =>
+                                    setState(() => selectedGender = value),
+                                items: ["Male", "Female"].map((gender) {
+                                  return DropdownMenuItem(
+                                    value: gender.toLowerCase(),
+                                    child: Text(
+                                      gender,
+                                      style: TextStyle(color: Colors.black),
+                                    ),
+                                  );
+                                }).toList(),
+                                decoration: InputDecoration(
+                                  filled: true,
+                                  fillColor: Colors.white.withOpacity(0.1),
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(15),
                                   ),
-                                  SizedBox(width: 30),
-                                  Row(
-                                    children: [
-                                      Radio<String>(
-                                        value: "male",
-                                        groupValue: selectedGender,
-                                        onChanged: (value) {
-                                          setState(() {
-                                            selectedGender = value!;
-                                          });
-                                        },
-                                      ),
-                                      Text(
-                                        "Male",
-                                        style: TextStyle(color: Colors.white),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(width: 10),
-                                  Row(
-                                    children: [
-                                      Radio<String>(
-                                        value: "female",
-                                        groupValue: selectedGender,
-                                        onChanged: (value) {
-                                          setState(() {
-                                            selectedGender = value!;
-                                          });
-                                        },
-                                      ),
-                                      Text(
-                                        "Female",
-                                        style: TextStyle(color: Colors.white),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(width: 30),
-                                ],
+                                  hintText: "Select Gender",
+                                  hintStyle: TextStyle(color: Colors.white54),
+                                ),
                               ),
                               SizedBox(height: 30),
                               ElevatedButton(
@@ -337,14 +329,14 @@ class _SigninState extends State<Signin> {
                                         ),
                                       );
                                     } else {
-                                      // Failure (user exists, bad password, etc.)
                                       ScaffoldMessenger.of(
                                         context,
                                       ).showSnackBar(
                                         SnackBar(
                                           content: Text(
-                                            "Sign in failed: ${response.body}",
+                                            "user name & password is not strong if you want to Sign up.Click again",
                                           ),
+                                          duration: Duration(milliseconds: 2000),
                                           backgroundColor: Colors.red,
                                         ),
                                       );

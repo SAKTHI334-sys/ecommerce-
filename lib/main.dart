@@ -1,4 +1,5 @@
 import 'package:ecom_api/SIgnup.dart';
+import 'package:ecom_api/splash.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:provider/provider.dart';
@@ -8,19 +9,24 @@ import 'package:ecom_api/themeProvider.dart';
 import 'package:ecom_api/cart.dart';
 import 'package:responsive_framework/responsive_wrapper.dart';
 import 'package:responsive_framework/utils/scroll_behavior.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'color.dart';
 import 'login.dart';
+
+late SharedPreferences pref;
 
 Future<void> main() async {
 
   WidgetsFlutterBinding.ensureInitialized();
 
+  pref = await SharedPreferences.getInstance();
+
   final cartProvider = CartProduct();
   final wishProvider = WishlistProvider();
 
   await cartProvider.loadCart();
-  await wishProvider.load();
+  await wishProvider.loadWishlist();
 
   runApp(
     MultiProvider(
@@ -59,7 +65,7 @@ class MyApp extends StatelessWidget {
       theme: lightTheme,
       darkTheme: darkTheme,
       themeMode: themeProvider.isDarkMode ? ThemeMode.dark : ThemeMode.light,
-      home: Login(),
+      home: Splash()
     );
 
   }

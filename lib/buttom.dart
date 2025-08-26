@@ -26,7 +26,7 @@ class _buttomnavState extends State<buttomnav> {
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<ThemeProvider>(context);
     final screen = [
-      Allpro(username: widget.username),
+      Allpro(user: widget.username),
       Cart(),
       Wishlist(),
       Categories(),

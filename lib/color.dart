@@ -90,7 +90,7 @@ final ThemeData darkTheme = ThemeData(
   textTheme: GoogleFonts.poppinsTextTheme(
   const TextTheme(
     bodyLarge: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w500),
-    bodyMedium: TextStyle(color: Colors.white70, fontSize: 16),
+    bodyMedium: TextStyle(color: Colors.white, fontSize: 16),
     bodySmall: TextStyle(color: Colors.white, fontSize: 14),
   )
   ),

@@ -178,7 +178,7 @@ class _WishlistState extends State<Wishlist> {
                             right: 1,
                             child: IconButton(
                               onPressed: () {
-                                likedObject.removelistById(product['id']);
+                                likedObject.removeListById(product['id']);
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(content: Text("Product removed from Wishlist!")),
                                 );

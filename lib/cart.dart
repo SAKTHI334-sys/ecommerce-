@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'checkbox.dart';
 import 'allPro.dart';
 
 class Cart extends StatefulWidget {
@@ -307,8 +308,18 @@ class _CartState extends State<Cart> {
                       Expanded(
                         child: SizedBox(
                           height: 48, // consistent height
-                          child: ElevatedButton(
-                            onPressed: () {},
+                          child:ElevatedButton(
+                            onPressed: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (builder) => CheckoutPage(
+                                    cartItems: cartObject.cartList,
+                                    totalAmount: grandTotal.toStringAsFixed(2), // <-- Pass String
+                                  ),
+                                ),
+                              );
+                            },
                             style: ElevatedButton.styleFrom(
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(12),
@@ -323,7 +334,8 @@ class _CartState extends State<Cart> {
                                 fontWeight: FontWeight.bold,
                               ),
                             ),
-                          ),
+                          )
+
                         ),
                       ),
                     ],
